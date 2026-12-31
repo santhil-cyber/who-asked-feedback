@@ -1,0 +1,199 @@
+:root {
+  --bg: #141414;
+  --field: #1f1f1f;
+  --field-hover: #292929;
+  --line: #3b3b3b;
+  --control: #7d7d7d;
+  --text: #f1f1ef;
+  --muted: #a9a9a5;
+  --gold: #eeb30d;
+  --on-gold: #1a1400;
+  --picked: #2c250f;
+  --error: #ff8a96;
+}
+@media (prefers-color-scheme: light) {
+  :root {
+    --bg: #ffffff;
+    --field: #f4f4f3;
+    --field-hover: #eaeae8;
+    --line: #d5d5d2;
+    --control: #7b7b77;
+    --text: #1b1b1b;
+    --muted: #5e5e5a;
+    --picked: #fdf3d3;
+    --error: #b3162c;
+  }
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 400 1rem/1.5 "Schibsted Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+.page {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(2.5rem, 7vw, 7rem);
+  max-width: 72rem;
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: clamp(2rem, 9vh, 6rem) clamp(1.25rem, 5vw, 4rem);
+}
+
+/* Intro */
+.intro { align-self: start; position: sticky; top: clamp(2rem, 9vh, 6rem); }
+.mark { display: block; width: clamp(6.5rem, 13vw, 10.5rem); margin-left: -0.25rem; overflow: visible; }
+.brace-left { fill: var(--text); }
+.brace-right, .px { fill: var(--gold); }
+h1 {
+  margin: 2.25rem 0 1rem;
+  font-size: clamp(2.6rem, 5.4vw, 4.25rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+h1:focus { outline: none; }
+.intro p { max-width: 34ch; margin: 0; color: var(--muted); font-size: 1.125rem; text-wrap: pretty; }
+
+/* The logo's loose pixels: they leave the brace on load and return on send. */
+.px {
+  transform-box: fill-box;
+  transform-origin: 0 0;
+  transition: transform 0.7s cubic-bezier(0.3, 1.25, 0.5, 1);
+}
+.px-b { transition-delay: 0.06s; }
+.px-c { transition-delay: 0.12s; }
+.px-d { transition-delay: 0.18s; }
+.whole .px-a { transform: translate(-33px, 47px) scale(0.8); }
+.whole .px-b { transform: translate(-55.7px, 24.5px) scale(0.845); }
+.whole .px-c { transform: translate(-36.2px, 5.8px) scale(0.935, 1.41); }
+.whole .px-d { transform: translate(-137.5px, 58px); }
+
+/* Questions */
+form { min-width: 0; }
+fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+.question { margin-bottom: 2.25rem; }
+legend, .question > label {
+  display: block;
+  margin-bottom: 0.875rem;
+  padding: 0;
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+input[type="radio"] { position: absolute; opacity: 0; width: 1px; height: 1px; }
+
+.reasons { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+.reasons label { position: relative; display: flex; cursor: pointer; }
+.reasons span {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  min-height: 3.75rem;
+  padding: 0.625rem 1rem;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: var(--field);
+  line-height: 1.3;
+  transition: background-color 0.15s;
+}
+.reasons span::before {
+  content: "";
+  flex: none;
+  width: 0.875rem;
+  height: 0.875rem;
+  border: 2px solid var(--control);
+  transition: background-color 0.15s, transform 0.25s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+.reasons label:hover span, .again label:hover span { background: var(--field-hover); }
+.reasons input:checked + span { background: var(--picked); border-color: var(--gold); }
+.reasons input:checked + span::before { border-color: var(--gold); background: var(--gold); transform: scale(1.15); }
+
+.again { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.again label { position: relative; cursor: pointer; }
+.again span {
+  display: block;
+  min-height: 2.75rem;
+  padding: 0.5625rem 1.125rem;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: var(--field);
+  transition: background-color 0.15s;
+}
+.again input:checked + span { background: var(--picked); border-color: var(--gold); }
+
+textarea, input[type="email"] {
+  display: block;
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--control);
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+}
+textarea { min-height: 7rem; resize: vertical; }
+::placeholder { color: var(--muted); opacity: 1; }
+[aria-invalid="true"] { border-color: var(--error) !important; }
+
+input:focus-visible + span, textarea:focus-visible, input[type="email"]:focus-visible, button:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+@media (prefers-color-scheme: light) {
+  input:focus-visible + span, textarea:focus-visible, input[type="email"]:focus-visible, button:focus-visible { outline-color: var(--text); }
+}
+
+.note { margin: 0.5rem 0 0; color: var(--muted); font-size: 0.9375rem; }
+.error { margin: 0.75rem 0 0; color: var(--error); font-size: 0.9375rem; }
+.trap { position: absolute; left: -9999px; }
+
+.send { display: flex; align-items: center; gap: 1.25rem; }
+.send .note { margin: 0; max-width: 34ch; }
+button {
+  flex: none;
+  min-height: 3.25rem;
+  padding: 0.75rem 1.625rem;
+  border: 0;
+  border-radius: 6px;
+  background: var(--gold);
+  color: var(--on-gold);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+button:hover { background: #ffc832; }
+button:active { transform: translateY(1px); }
+button:disabled { cursor: default; opacity: 0.65; }
+
+.more { animation: arrive 0.35s ease-out; }
+@keyframes arrive { from { opacity: 0; transform: translateY(-0.5rem); } }
+
+/* Sent */
+.sent .page { grid-template-columns: minmax(0, 1fr); align-content: center; }
+.sent .intro { position: static; }
+.sent form { display: none; }
+.sent .intro p { max-width: 42ch; }
+.noscript { padding: 0 1.25rem 2rem; text-align: center; }
+
+@media (max-width: 52rem) {
+  .page { grid-template-columns: minmax(0, 1fr); align-content: start; gap: 2.25rem; padding-top: 1.75rem; }
+  .intro { position: static; }
+  .mark { width: 4.75rem; }
+  h1 { margin: 1.25rem 0 0.75rem; }
+}
+@media (max-width: 34rem) {
+  .reasons { grid-template-columns: 1fr; }
+  .reasons span { min-height: 3rem; }
+  .send { flex-direction: column; align-items: stretch; gap: 0.875rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before { animation: none !important; transition: none !important; }
+}
