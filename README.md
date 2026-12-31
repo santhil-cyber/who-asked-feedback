@@ -6,7 +6,7 @@ The page Chrome opens when someone removes the Who Asked extension. It is static
 
 1. Create a sheet at https://sheets.new.
 2. Choose **Extensions > Apps Script**, replace the sample code with [collector.gs](collector.gs) and save.
-3. Pick `test` in the toolbar and press **Run**. Allow access when Google asks. A test row appears in the sheet's **Responses** tab, and a copy is emailed to you.
+3. Pick `test` in the toolbar and press **Run**. Allow access when Google asks. A test row appears in the sheet's **Responses** tab, and a copy is emailed to you. The log shows the sheet's address.
 4. Choose **Deploy > New deployment > Web app**. Set **Execute as** to *Me* and **Who has access** to *Anyone*, then deploy.
 5. Copy the web app URL, which ends in `/exec`, into `feedback-endpoint` near the top of `index.html`, and push.
 

@@ -1,5 +1,6 @@
-// Runs inside your Google Sheet (Extensions > Apps Script). It saves each
-// answer from the feedback page as a row and emails you a copy.
+// Saves each answer from the feedback page as a row in a Google Sheet and emails
+// you a copy. Open it from a sheet (Extensions > Apps Script) to use that sheet.
+// In a standalone project it creates its own sheet the first time it runs.
 const COLUMNS = ["Date", "Reason", "Details", "Install again?", "Email", "Version", "ID"];
 const EMAIL_ME = true;
 
@@ -49,7 +50,7 @@ function doPost(e) {
 }
 
 function responses() {
-  const book = SpreadsheetApp.getActiveSpreadsheet();
+  const book = SpreadsheetApp.getActiveSpreadsheet() || ownBook();
   let sheet = book.getSheetByName("Responses");
   if (!sheet) {
     sheet = book.insertSheet("Responses", 0);
@@ -60,10 +61,21 @@ function responses() {
   return sheet;
 }
 
-// Run this once from the editor. It asks for permission and adds a test row.
+// Used when the script is not attached to a sheet, where there is no active one.
+function ownBook() {
+  const saved = PropertiesService.getScriptProperties(), id = saved.getProperty("SHEET_ID");
+  if (id) return SpreadsheetApp.openById(id);
+  const book = SpreadsheetApp.create("Who Asked feedback");
+  saved.setProperty("SHEET_ID", book.getId());
+  return book;
+}
+
+// Run this once from the editor. It asks for permission, adds a test row and
+// logs the address of the sheet.
 function test() {
   const body = { reason: "Test", detail: "If you can read this, it works.", id: Utilities.getUuid() };
   console.log(doPost({ postData: { contents: JSON.stringify(body) } }).getContent());
+  console.log("Your sheet: " + responses().getParent().getUrl());
 }
 
 function reply(ok) {
